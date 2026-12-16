@@ -1,0 +1,29 @@
+:root { color-scheme: dark; --bg:#0d1117; --card:#161b22; --line:#30363d; --txt:#e6edf3; --muted:#9da7b3; --acc:#2fbf71; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--txt); }
+.topo, main { max-width: 1080px; margin: 0 auto; padding: 20px; }
+.topo { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; flex-wrap:wrap; }
+h1 { margin:4px 0; font-size: clamp(26px, 4vw, 40px); }
+.eyebrow { color:var(--acc); text-transform:uppercase; letter-spacing:.12em; font-size:12px; margin:0; }
+.muted { color:var(--muted); }
+.abas { display:flex; gap:8px; }
+button, .botao { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:10px; padding:10px 14px; cursor:pointer; font:inherit; text-decoration:none; display:inline-block; }
+button:hover, .botao:hover { border-color:var(--acc); }
+.aba.ativa, .primario { background:var(--acc); color:#062b18; border-color:var(--acc); font-weight:700; }
+.filtros { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:12px; align-items:end; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
+.filtros label { display:grid; gap:6px; font-size:13px; color:var(--muted); }
+input { background:var(--bg); color:var(--txt); border:1px solid var(--line); border-radius:10px; padding:10px; font:inherit; }
+.status { min-height: 1.4em; }
+.grade { display:grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap:14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; display:grid; gap:8px; }
+.card h3 { margin:0; font-size:20px; }
+.card .meta { color:var(--muted); font-size:13px; display:grid; gap:2px; }
+.card .acoes, dialog .acoes { display:flex; gap:8px; flex-wrap:wrap; }
+.metricas { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:12px; }
+.metrica { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
+.metrica strong { font-size:30px; display:block; }
+.lista-simples { line-height:1.9; }
+dialog { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:16px; max-width:min(920px, 94vw); width:100%; }
+dialog::backdrop { background:rgba(0,0,0,.7); }
+dialog video { width:100%; border-radius:12px; background:#000; }
+#fechar { float:right; }

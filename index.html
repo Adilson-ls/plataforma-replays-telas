@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Replays da arena</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <p class="eyebrow">Replay SaaS · Etapa 5</p>
+      <h1 id="titulo">Replays da arena</h1>
+      <p id="subtitulo" class="muted">Escaneie o QR Code da quadra, ache seu lance pelo horário e baixe o vídeo.</p>
+    </div>
+    <nav class="abas" aria-label="Visões">
+      <button id="aba-jogador" class="aba ativa" type="button">Jogador</button>
+      <button id="aba-arena" class="aba" type="button">Arena</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="visao-jogador">
+      <form id="filtros" class="filtros">
+        <label>Arena (slug do QR Code)
+          <input id="slug" name="slug" placeholder="ex.: arena-praia" autocomplete="off" />
+        </label>
+        <label>Quadra (id, opcional)
+          <input id="courtId" name="courtId" placeholder="todas" autocomplete="off" />
+        </label>
+        <label>Data
+          <input id="date" name="date" type="date" />
+        </label>
+        <label>De
+          <input id="from" name="from" type="time" />
+        </label>
+        <label>Até
+          <input id="to" name="to" type="time" />
+        </label>
+        <button class="primario" type="submit">Buscar replays</button>
+        <button id="demo" type="button">Ver demonstração</button>
+      </form>
+
+      <p id="status" class="status" role="status"></p>
+      <div id="lista" class="grade"></div>
+      <p id="vazio" class="muted" hidden>Nenhum replay neste filtro. Confira a data e o horário do clique na botoeira.</p>
+    </section>
+
+    <section id="visao-arena" hidden>
+      <h2>Resumo da arena</h2>
+      <p class="muted">Métricas calculadas dos replays carregados na busca atual. Login e RBAC por usuário entram numa etapa posterior; por ora esta visão é só leitura.</p>
+      <div id="metricas" class="metricas"></div>
+      <h3>Replays por quadra</h3>
+      <ul id="por-quadra" class="lista-simples"></ul>
+    </section>
+  </main>
+
+  <dialog id="player">
+    <button id="fechar" type="button" aria-label="Fechar">✕</button>
+    <video id="video" controls playsinline></video>
+    <p id="player-info" class="muted"></p>
+    <div class="acoes">
+      <a id="baixar" class="primario botao" href="#" download>Baixar vídeo</a>
+      <button id="compartilhar" type="button">Compartilhar</button>
+      <button id="favoritar" type="button">☆ Favoritar</button>
+    </div>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
